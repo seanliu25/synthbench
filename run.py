@@ -159,11 +159,35 @@ def cmd_generate(cfg, a):
         jobs = plan_list(cfg, a.plan)
     else:
         jobs = [(a.task, a.slot, a.method, a.tag or "")]
+    ensure_models(cfg, sorted({cfg["generators"][s] for _, s, _, _ in jobs}))
+    failed = []
     for task, slot, method, tag in jobs:
         get_k(cfg, task)
         R = load_split(cfg, task, "R")
         log(f"generate {task} {slot}={cfg['generators'][slot]} {method}{tag}")
-        generate(cfg, task, slot, method, R, embedder=emb, tag=tag, log=log, seed_salt=tag)
+        try:
+            generate(cfg, task, slot, method, R, embedder=emb, tag=tag, log=log, seed_salt=tag)
+        except Exception as e:  # noqa: BLE001  one broken config must not stop the others
+            log(f"!!! generation failed for {task} {slot} {method}{tag}: {e!r}")
+            failed.append((task, slot, method, tag))
+    if failed:
+        log(f"failed configs (rerun to retry): {failed}")
+
+
+def ensure_models(cfg, models):
+    """Pull any Ollama model that is not installed yet (local models are free)."""
+    if cfg.get("mock"):
+        return
+    try:
+        import ollama
+        have = {m.model for m in ollama.list().models}
+        for m in models:
+            if m not in have and f"{m}:latest" not in have:
+                log(f"pulling missing Ollama model {m} ...")
+                ollama.pull(m)
+                log(f"pulled {m}")
+    except Exception as e:  # noqa: BLE001
+        log(f"could not check/pull models: {e!r}")
 
 
 def cmd_smoke(cfg, a):

@@ -26,6 +26,8 @@ generators:
   G1: qwen2.5:3b
   G2: llama3.2:3b
   G3: gemma3:4b
+  G4: llama3.2:1b
+  G5: qwen2.5:7b
 checker_llm: qwen2.5:3b
 thinking_models:
 - qwen3

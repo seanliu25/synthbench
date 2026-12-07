@@ -37,6 +37,8 @@ python -m pytest -q tests            # parser tests should pass
 ollama pull llama3.2:3b
 ollama pull qwen2.5:3b
 ollama pull gemma3:4b
+ollama pull llama3.2:1b
+ollama pull qwen2.5:7b
 
 python run.py setup                  # datasets + distilbert-base-uncased + all-MiniLM-L6-v2, checks Ollama
 python run.py pilot                  # chooses k (real examples per class) on a train-only validation split

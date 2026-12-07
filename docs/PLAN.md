@@ -184,3 +184,11 @@ Report how many items each stage removes, per class and per subtopic (to see if 
 | Generators | slots fixed in `config.yaml` after Monday's `ollama pull` check and **before** any generation: G2 = `llama3.2:3b`; G1, G3 = two other available 3–4B models (e.g. `qwen2.5:3b`, `gemma3:4b`); checker_llm = a fourth model if available, else G1 (documented); `think=False` for thinking models |
 | Ollama seed | stable hash of (config_id, call_idx) |
 | Run id / layout | `{task}_{gen}_{method}_{cond}_{student}_s{seed}`; JSONL fields: text, label, gen, digest, method, prompt_id, seed, call_idx, raw_output_ref, timestamp |
+
+## Amendment 1 (Mon Dec 7, 2026, 17:30 CST — before any experiment result existed)
+Measured generation speed in the smoke test (~95 items/min) was much faster than estimated, so two generators were added to Q1:
+- **G4 = `llama3.2:1b`** (same family as G2 `llama3.2:3b`, smaller)
+- **G5 = `qwen2.5:7b`** (same family as G1 `qwen2.5:3b`, larger)
+
+New exploratory hypothesis **H7**: within a model family, a larger generator does not necessarily produce more useful training data (AgoraBench found generator size / problem-solving ability does not predict data quality). Comparisons: G4 vs G2 (Llama 1B vs 3B), G1 vs G5 (Qwen 3B vs 7B), on `R+S` with the same student. This is exploratory: the size comparison is two pairs, not a scaling law.
+Everything else is unchanged: G2 remains the pre-registered generator for Q2; the DistilBERT subset gains `R+S`, `R+S_filtered`, `R+S_randomdrop` for G4 and G5 (2 seeds), as for the other Q1 generators. `run.py generate` now pulls any missing model automatically and continues past a failed config.
