@@ -43,7 +43,7 @@ python run.py pilot                  # chooses k (real examples per class) on a 
 python run.py smoke --n 50           # 50 items per generator; READ the printed samples before going on
 ```
 
-On macOS you can also double-click `step1_setup_and_smoke.command`. It does all of the above (it creates the venv, starts Ollama if needed, pulls the models) and writes its output to `logs/step1.log`.
+On macOS you can also double-click `step1_setup_and_smoke.command`, then (after reading the smoke samples) `step2_run_all.command`, which runs every stage below in priority order and logs to `logs/step2.log`. It does all of the above (it creates the venv, starts Ollama if needed, pulls the models) and writes its output to `logs/step1.log`.
 
 ## Running the experiments
 
