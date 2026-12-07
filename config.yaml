@@ -1,0 +1,69 @@
+data_dir: data
+cache_dir: cache
+runs_dir: runs
+results_dir: results
+models_dir: models
+seed: 0
+tasks:
+- ag_news
+- sst2
+k_candidates:
+- 10
+- 25
+k:
+  ag_news: 10
+  sst2: 25
+pilot_gap_target: 8.0
+ref_size: 2000
+ag_test_per_class: 250
+curve_k:
+- 10
+- 25
+- 50
+- 100
+- 250
+generators:
+  G1: qwen2.5:3b
+  G2: llama3.2:3b
+  G3: gemma3:4b
+checker_llm: qwen2.5:3b
+thinking_models:
+- qwen3
+- deepseek-r1
+methods:
+- zeroshot
+- topics
+- fewshot
+- fewshot_rag
+q1_method: fewshot
+n_synth: 500
+items_per_call: 5
+max_call_factor: 3
+n_fewshot: 3
+n_topics: 10
+temperature: 0.9
+top_p: 0.95
+num_predict:
+  ag_news: 400
+  sst2: 200
+min_items_per_call: 2
+max_retries: 1
+dedup_cosine: 0.95
+embed_backend: minilm
+embed_model: sentence-transformers/all-MiniLM-L6-v2
+ollama_embed_model: nomic-embed-text
+distilbert:
+  model: distilbert-base-uncased
+  steps: 300
+  lr: 5.0e-05
+  batch: 16
+  max_len: 128
+  warmup: 0.1
+train_seeds:
+- 0
+- 1
+- 2
+bootstrap_resamples: 1000
+synth_subsamples: 5
+synth_subsample_size: 400
+mock: false

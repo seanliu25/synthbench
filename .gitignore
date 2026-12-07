@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+
+# Downloaded data and models (re-created by `python run.py setup`)
+data/
+models/
+
+# Generated artifacts (re-created by the pipeline; large)
+cache/
+runs/
+logs/
+results/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Secrets
+.env
+*.key

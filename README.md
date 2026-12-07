@@ -1,0 +1,119 @@
+# SynthBench
+
+**When does LLM-generated training data help a small classifier?**
+
+SynthBench is a small benchmark that keeps the student model and a real, labeled test set fixed and changes only the training data. Each training set is scored by how well the fixed student does on the test set. The questions it answers:
+
+- Which local LLM (via Ollama) generates the most useful training data? (Q1)
+- Which generation method works best: zero-shot, zero-shot with topics, few-shot, or few-shot with retrieved examples (RAG)? (Q2)
+- Does filtering help, compared with dropping the same number of items at random? (Q3)
+- Is LLM generation better than cheap augmentation (word dropout / swap)? (Q4)
+- Is a small model trained on synthetic data better than asking the LLM directly? (Q5)
+- Does reusing synthetic data as the next round's seed examples lose diversity? (Q6, optional)
+
+Tasks: AG News (news topics, 4 classes) and SST-2 (movie-review sentiment, 2 classes), with only a handful of real labeled examples per class.
+
+Full design, hypotheses and pre-registered decisions: [`docs/PLAN.md`](docs/PLAN.md). How the plan was reviewed and changed: [`docs/REVIEW_LOG.md`](docs/REVIEW_LOG.md).
+
+## Requirements
+
+- macOS on Apple Silicon (tested target) or Linux; DistilBERT uses MPS/CUDA if available, otherwise CPU
+- Python 3.12 (3.11–3.13 should work)
+- [Ollama](https://ollama.com) running locally
+- About 10 GB free disk (Ollama models ~7 GB, Hugging Face models ~350 MB, data ~40 MB)
+- Internet for the first setup (GitHub for datasets, Hugging Face for models, Ollama registry)
+
+## Quick start
+
+```bash
+git clone <this repo>
+cd synthbench
+python3.12 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python -m pytest -q tests            # parser tests should pass
+
+# start the Ollama app (or `ollama serve`), then pull the generators named in config.yaml
+ollama pull llama3.2:3b
+ollama pull qwen2.5:3b
+ollama pull gemma3:4b
+
+python run.py setup                  # datasets + distilbert-base-uncased + all-MiniLM-L6-v2, checks Ollama
+python run.py pilot                  # chooses k (real examples per class) on a train-only validation split
+python run.py smoke --n 50           # 50 items per generator; READ the printed samples before going on
+```
+
+On macOS you can also double-click `step1_setup_and_smoke.command`. It does all of the above (it creates the venv, starts Ollama if needed, pulls the models) and writes its output to `logs/step1.log`.
+
+## Running the experiments
+
+Long runs should go under `caffeinate -dims` (macOS) so the machine doesn't sleep. Every command can be resumed: rerun it and it continues from its cache.
+
+```bash
+# Minimum viable result: G2 few-shot on both tasks -> filter -> train -> analyze
+caffeinate -dims python run.py mvr
+
+# More generators and methods
+caffeinate -dims python run.py generate --plan must      # + G1, G3 few-shot
+caffeinate -dims python run.py generate --plan should    # + zero-shot / topics / RAG for G2
+python run.py filter                                      # dedup + label check + random-drop control
+python run.py train --tier minilm                         # fast student, full grid (seconds per run)
+
+# After generation has finished (Ollama and GPU training compete for memory)
+caffeinate -dims python run.py llm-baseline --slot G2    # Q5: the LLM classifies the test set itself
+caffeinate -dims python run.py train --tier distilbert --seeds 0 1   # main student, pre-registered subset
+
+python run.py analyze                                     # writes results/
+streamlit run app.py                                      # results browser + live demo
+```
+
+Optional ("could" tier): `generate --plan could` (second generation seed), `filter --llm-check` (LLM label checker), `q6` (drift experiment), `llm-baseline --slot all`, `train --tier distilbert` with all seeds.
+
+Run `python run.py status` to see what has been generated and trained so far. `python run.py -h` lists all commands.
+
+## Configuration
+
+Everything lives in `config.yaml`: generator slots (`G1`, `G2`, `G3`; G2 is the pre-registered generator for Q2), `checker_llm`, synthetic budget (`n_synth`), sampling settings, student hyperparameters (DistilBERT trains for exactly 300 steps in every condition), and seeds. Set the generator slots **before** generating anything. `k` is written by `python run.py pilot` and should not be edited by hand afterwards.
+
+## Outputs
+
+| Path | Contents |
+|---|---|
+| `data/<task>/` | frozen splits: `test`, `R` (the few real examples), `R_ref` (2,000 real, reference only), pilot and curve sets |
+| `cache/raw/` | every raw LLM response, with prompt, seed and timing |
+| `cache/synth/` | synthetic datasets (JSONL), data cards, filter reports, filtered and random-drop sets |
+| `runs/<run_id>/` | metrics and test predictions for each training run |
+| `results/primary.md` | the six pre-registered comparisons (P1–P6) with paired-bootstrap CIs |
+| `results/pgr_and_deltas.csv` | accuracy change vs. the real-only baseline, and PGR (omitted when the gap is < 3 points) |
+| `results/real_label_equivalence.csv` | "500 synthetic ≈ N real labels" |
+| `results/intrinsic.csv`, `filter_by_class.csv` | diversity, duplicates, seed copying, test overlap, label-leakage words, what the filter removed per class |
+| `results/*.png` | figures |
+
+## Code layout
+
+```
+run.py            command line (setup, pilot, smoke, generate, filter, train, llm-baseline, q6, analyze, status, mvr)
+app.py            Streamlit app
+config.yaml       all settings
+sb/data.py        datasets and frozen splits
+sb/prompts.py     every prompt, with ids
+sb/parse.py       cleans messy small-model output (unit-tested in tests/)
+sb/llm.py         Ollama via LangChain; MockLLM for offline tests
+sb/generate.py    LangGraph call graph (generate -> parse -> conditional retry) and resumable generation loop
+sb/filters.py     dedup + TF-IDF label check trained on R only + size-matched random drop; optional LLM checker
+sb/conditions.py  training-data conditions (R, R_ref, R+aug500, R+S, R+S_filtered, R+S_randomdrop, ...)
+sb/students.py    MiniLM + logistic regression, DistilBERT, TF-IDF checker
+sb/train.py       training grids and LLM baselines
+sb/analyze.py     comparisons, PGR, intrinsic metrics, figures
+```
+
+## Offline test mode
+
+Set `mock: true` and `embed_backend: hash` in a copy of `config.yaml` and set `distilbert.model: tiny-random` to run the whole pipeline without Ollama or downloaded models. Mock output is tagged `MOCK` in every file name and is never a real result.
+
+## Notes
+
+- All synthetic text is machine-generated and is marked as such in every file and in the app.
+- MiniLM + logistic regression is deterministic, so it runs with one seed; its variance comes from subsampling the synthetic set and from the second generation seed.
+- With `OLLAMA_NUM_PARALLEL` > 1 Ollama output is not bit-reproducible even with fixed seeds; reproducibility comes from `cache/raw/`.
+- Datasets are downloaded from public GitHub mirrors of AG News and sentence-level SST-2; see `sb/data.py`.
