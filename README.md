@@ -35,7 +35,7 @@ pip install -r requirements.txt
 - **B** runs generate → filter → train → score end to end with a fake LLM, hashed embeddings and a tiny random DistilBERT. Its numbers are meaningless by design; it shows the code runs.
 - **C** generates 60 real items per task with one local model and trains the MiniLM student (add `--distilbert` for the main student, a few minutes more). The first run downloads the AG News and SST-2 CSVs from GitHub and MiniLM from Hugging Face.
 
-Demo outputs go to `demo_mock/` and `demo_real/`; the main results are never overwritten. The full report, with methods, figures and every number, is in the submission as a PDF.
+Demo outputs go to `demo_mock/` and `demo_real/`; the main results are never overwritten. The full report, with methods, figures and every number, is [`docs/SynthBench_report.pdf`](docs/SynthBench_report.pdf); the presentation slides are [`docs/slides/SynthBench_slides.pdf`](docs/slides/SynthBench_slides.pdf).
 
 ## Pipeline
 
@@ -94,7 +94,6 @@ python run.py pilot                  # chooses k (real examples per class) on a 
 python run.py smoke --n 50           # 50 items per generator; READ the printed samples before going on
 ```
 
-On macOS you can also double-click `step1_setup_and_smoke.command`, then (after reading the smoke samples) `step2_run_all.command`, which runs every stage below in priority order and logs to `logs/step2.log`. It does all of the above (it creates the venv, starts Ollama if needed, pulls the models) and writes its output to `logs/step1.log`.
 
 ## Running the experiments
 
