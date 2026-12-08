@@ -15,6 +15,53 @@ Tasks: AG News (news topics, 4 classes) and SST-2 (movie-review sentiment, 2 cla
 
 Full design, hypotheses and pre-registered decisions: [`docs/PLAN.md`](docs/PLAN.md). How the plan was reviewed and changed: [`docs/REVIEW_LOG.md`](docs/REVIEW_LOG.md).
 
+## Submission at a glance
+
+| | |
+|---|---|
+| **Course** | MPCS 57200 Generative AI, final project, Shangwei (Sean) Liu |
+| **GitHub** | https://github.com/seanliu25/synthbench |
+| **Report** | [`docs/SynthBench_report.pdf`](docs/SynthBench_report.pdf) (Word: `docs/SynthBench_report.docx`) |
+| **Slides** | [`docs/slides/SynthBench_slides.pdf`](docs/slides/SynthBench_slides.pdf) (PowerPoint: `docs/slides/SynthBench_slides.pptx`) |
+| **Video** | _link to be added_ |
+| **Screenshots** | [`docs/screenshots/`](docs/screenshots/) (results browser, shown below) |
+| **Plan and reviews** | [`docs/PLAN.md`](docs/PLAN.md), [`docs/REVIEW_LOG.md`](docs/REVIEW_LOG.md) |
+
+**Large files.** Nothing large is in this repository and nothing is on the cluster. The datasets (AG News, SST-2) are public and are downloaded by `python run.py setup` from public GitHub copies; the student models (DistilBERT, MiniLM) come from Hugging Face and the generators from Ollama. The repository keeps only the small frozen splits, every generated synthetic set, the cached raw LLM responses and all result files (about 20 MB), so every number can be checked without rerunning anything.
+
+## Design reasoning and paths not taken
+
+**Why this question.** The first idea was a benchmark that defines "clean, useful data" directly. That is hard to measure without a judgment call, so the project asks a narrower question that can be measured: does LLM-generated training data make a fixed small model better on a fixed real test set? The value of a dataset is defined as the test score it produces, and nothing else.
+
+**Key design decisions, and the alternatives rejected:**
+
+| Decision | Alternative considered | Why it was rejected |
+|---|---|---|
+| Score data by the downstream accuracy of a fixed student | Ask an LLM to grade the quality of the generated text | Text can read well and still teach the wrong label boundary; a judge model also brings its own bias |
+| Local Ollama models (1B to 7B), five of them from three families | GPT or Claude as generators | Cost, rate limits, and no fixed weights or seeds to reproduce; listed as future work |
+| Exactly 300 optimizer steps for every condition | "300 steps or 5 epochs, whichever is fewer" | Gave the 40-example baseline only 20 to 35 steps, which would have inflated every gain (found in plan review) |
+| k real examples per class chosen by a pilot on a train-only split (10 for AG News, 25 for SST-2) | A fixed k = 25 for both tasks | On AG News the real-data gap at k = 25 was about the size of test noise, so no effect could be detected |
+| The generator for the method comparison (G2) fixed in the plan | Pick the best generator from the first results | Choosing on test scores would bias the comparison |
+| One fixed TF-IDF checker trained on R, plus a size-matched random-drop control | A checker per generator, or one from the student's own model family | The filter would just confirm what the student already believes; without the random-drop control, "filtering helped" could mean "less data helped" |
+| Paired bootstrap intervals and a decision rule written before any result | Report raw accuracy differences | Differences of 1 to 2 points are within test noise at these sizes |
+| LangGraph generate, parse, retry loop with a tested parser | Trust the raw model output | Small models add preambles, numbering and label lines that a clean mock would hide |
+| Cache every raw LLM response and write a data card per set | Rely on seeds | Ollama output is not bit-reproducible when requests run in parallel |
+| Fixed command scripts run by hand on the Mac | An automated background job runner | Kept every run visible and under the author's control |
+
+**Paths started but not finished.** Q6 (recursive seeding, model-collapse check) was optional and was cut for time. The era-matched AG News regeneration, the few-shot LLM baseline with an 8,192-token context and a third DistilBERT seed are scripted (`run.py generate --plan era`, `run.py llm-baseline --mode fewshot8k`) but were not run before the deadline.
+
+**What went wrong and changed the design** is described in Section 5 of the report.
+
+## Screenshots
+
+The results browser (`streamlit run app.py`) runs on the shipped results, with no Ollama or models needed.
+
+| Pre-registered comparisons | Figures |
+|---|---|
+| ![results](docs/screenshots/app_results.png) | ![figures](docs/screenshots/app_figures.png) |
+| **Synthetic sample viewer with data card** | **Try it on your own CSV** |
+| ![samples](docs/screenshots/app_sample_viewer.png) | ![try](docs/screenshots/app_try_it.png) |
+
 ## For graders: four ways to check this project
 
 | Option | Needs | Time | Command |
