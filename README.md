@@ -15,6 +15,33 @@ Tasks: AG News (news topics, 4 classes) and SST-2 (movie-review sentiment, 2 cla
 
 Full design, hypotheses and pre-registered decisions: [`docs/PLAN.md`](docs/PLAN.md). How the plan was reviewed and changed: [`docs/REVIEW_LOG.md`](docs/REVIEW_LOG.md).
 
+## Pipeline
+
+```mermaid
+flowchart TD
+    R["Real examples R<br/>10/class AG News, 25/class SST-2"] --> G["Generate 500 items<br/>5 local LLMs x 4 prompt methods"]
+    G --> P["Parse + retry<br/>(LangGraph)"]
+    P --> F["Filter (dedup + TF-IDF check)<br/>or size-matched random drop"]
+    F --> T["Train fixed student on R + synthetic<br/>DistilBERT 300 steps / MiniLM + LR"]
+    R -. always kept .-> T
+    T --> S["Score on the fixed real test set<br/>change vs R only, 95% paired bootstrap, PGR"]
+    X["Real test set<br/>never in any prompt"] --> S
+```
+
+## Key results
+
+![Gain by generator](docs/figures/gain_by_generator.png)
+
+![SST-2 real-label equivalence](docs/figures/sst2_real_label_equivalence.png)
+
+- **SST-2 (sentiment):** every generator helped. DistilBERT went from 0.755 (50 real) to 0.796-0.820 with 500 synthetic items; 500 synthetic sentences did the work of about 320-640 real labels.
+- **AG News (news topics):** no generator helped and Qwen 2.5 3B hurt (-3.6 points). The loss is in Sci/Tech: the generated news is from the 2020s, the dataset from 2004 (exploratory; an era-matched follow-up is in `results/exploratory.md`).
+- **Generator size and the generator's own accuracy did not predict data usefulness** (Llama 3.2 1B was as useful as 3B).
+- **Filtering with a checker trained on the few real examples did no better than random removal.**
+- **For sentiment, the LLM answering directly (0.904) beat the student trained on its data (0.803);** for news topics the student won by 18.6 points.
+
+All numbers come from `results/` (pre-registered comparisons in `results/primary.md`). Figures are made with `python make_figures.py results docs/figures`.
+
 ## Requirements
 
 - macOS on Apple Silicon (tested target) or Linux; DistilBERT uses MPS/CUDA if available, otherwise CPU
@@ -66,6 +93,7 @@ caffeinate -dims python run.py llm-baseline --slot G2    # Q5: the LLM classifie
 caffeinate -dims python run.py train --tier distilbert --seeds 0 1   # main student, pre-registered subset
 
 python run.py analyze                                     # writes results/
+python make_figures.py results docs/figures             # README figures
 streamlit run app.py                                      # results browser + live demo
 ```
 
