@@ -1,0 +1,21 @@
+{
+  "run_id": "sst2__G5-qwen2.5-7b__fewshot__RpS__distilbert__s0",
+  "task": "sst2",
+  "config_id": "sst2__G5-qwen2.5-7b__fewshot",
+  "cond": "R+S",
+  "student": "distilbert",
+  "seed": 0,
+  "n_train": 550,
+  "acc": 0.8073394495412844,
+  "macro_f1": 0.8073384360451352,
+  "per_class_acc": {
+    "0": 0.8200934579439252,
+    "1": 0.795045045045045
+  },
+  "seconds": 48.2,
+  "embedder": "MiniLM",
+  "epochs": 8.73,
+  "device": "mps",
+  "train_hash": 1083651775,
+  "test_hash": "6e672b0503258fd3"
+}

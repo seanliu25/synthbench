@@ -290,6 +290,65 @@ def cmd_status(cfg, a):
     print(f"k: {cfg['k']}")
 
 
+
+# ------------------------------------------------------------------ demo (for graders)
+def cmd_demo(cfg, a):
+    """Small end-to-end run that never touches the main results.
+    mock: no Ollama, no model downloads (fake LLM, hashed embeddings, tiny random DistilBERT) - about 3 minutes.
+    real: one local Ollama model (G2), 60 synthetic items per task, MiniLM student - about 5-10 minutes."""
+    import copy
+    import pandas as pd
+    from sb.filters import filter_config
+    from sb.generate import generate
+    from sb.train import run_one
+    d = copy.deepcopy(cfg)
+    base = Path(cfg["_path"]).parent / f"demo_{a.mode}"
+    for key in ("cache_dir", "runs_dir", "results_dir"):
+        d[key] = str(base / key.replace("_dir", ""))
+        Path(d[key]).mkdir(parents=True, exist_ok=True)
+    d["generators"] = {"G2": cfg["generators"]["G2"]}
+    d["train_seeds"] = [0]
+    if a.mode == "mock":
+        d.update(mock=True, embed_backend="hash", n_synth=40)
+        d["distilbert"] = dict(cfg["distilbert"], model="tiny-random", steps=30)
+        students = ["minilm", "distilbert"]
+    else:
+        d.update(mock=False, n_synth=a.n)
+        students = ["minilm"] + (["distilbert"] if a.distilbert else [])
+        ensure_models(d, [d["generators"]["G2"]])
+    log(f"DEMO ({a.mode}): outputs go to {base}; the main results are not touched")
+    emb = embedder_for(d)
+    rows = []
+    for task in d["tasks"]:
+        make_base_splits(d, task)
+        k = (d.get("k") or {}).get(task) or min(d["k_candidates"])
+        make_main_splits(d, task, k)
+        R = load_split(d, task, "R")
+        cid = generate(d, task, "G2", d["q1_method"], R, embedder=emb, log=log)
+        filter_config(d, task, cid, R, emb, log=log)
+        for student in students:
+            for cond, c in (("R", None), ("R+S", cid), ("R+S_filtered", cid)):
+                try:
+                    rid, _ = run_one(d, task, cond, c, student, 0, emb, log=log)
+                except FileNotFoundError:
+                    rows.append({"task": task, "student": student, "training data": cond, "n_train": 0,
+                                 "test accuracy": "n/a: the filter removed every synthetic item"})
+                    continue
+                m = json.load(open(Path(d["runs_dir"]) / rid / "metrics.json"))
+                rows.append({"task": task, "student": student, "training data": cond, "n_train": m["n_train"],
+                             "test accuracy": round(m["acc"], 3)})
+    table = pd.DataFrame(rows)
+    table.to_csv(Path(d["results_dir"]) / "demo_results.csv", index=False)
+    print()
+    print(table.to_string(index=False))
+    print()
+    if a.mode == "mock":
+        print("Mock mode: the LLM is fake, so these numbers only show that the pipeline runs end to end.")
+    else:
+        print(f"Real mode: {a.n} synthetic items per task from {d['generators']['G2']}. The full study used 500 per "
+              "configuration, 5 generators and DistilBERT; see results/primary.md for those numbers.")
+    print(f"Synthetic samples: {Path(d['cache_dir']) / 'synth'}   Table: {Path(d['results_dir']) / 'demo_results.csv'}")
+
 def cmd_mvr(cfg, a):
     """Minimum viable result in one go (plan §9)."""
     cmd_pilot(cfg, argparse.Namespace(force=False))
@@ -320,15 +379,19 @@ def main():
     sub.add_parser("analyze")
     sub.add_parser("status")
     sub.add_parser("mvr")
+    s = sub.add_parser("demo", help="small end-to-end run for graders: --mode mock (no Ollama) or real")
+    s.add_argument("--mode", default="mock", choices=["mock", "real"])
+    s.add_argument("--n", type=int, default=60, help="real mode: synthetic items per task")
+    s.add_argument("--distilbert", action="store_true", help="real mode: also train DistilBERT (adds a few minutes)")
     a = ap.parse_args()
     cfg = load_config(a.config)
     Path("logs").mkdir(exist_ok=True)
     LOG = f"logs/{a.cmd}_{datetime.now():%m%d_%H%M%S}.log"
-    if cfg.get("mock"):
+    if cfg.get("mock") or getattr(a, "mode", None) == "mock":
         log("*** MOCK MODE: fake LLM output, results are NOT real ***")
     {"setup": cmd_setup, "pilot": cmd_pilot, "smoke": cmd_smoke, "generate": cmd_generate, "q6": cmd_q6,
      "filter": cmd_filter, "train": cmd_train, "llm-baseline": cmd_llm_baseline, "analyze": cmd_analyze,
-     "status": cmd_status, "mvr": cmd_mvr}[a.cmd](cfg, a)
+     "status": cmd_status, "mvr": cmd_mvr, "demo": cmd_demo}[a.cmd](cfg, a)
 
 
 if __name__ == "__main__":

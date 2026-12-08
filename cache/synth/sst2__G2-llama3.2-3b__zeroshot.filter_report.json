@@ -1,0 +1,22 @@
+{
+  "config_id": "sst2__G2-llama3.2-3b__zeroshot",
+  "n_raw": 500,
+  "per_class": {
+    "0": {
+      "raw": 250,
+      "dup": 28,
+      "label_check": 59,
+      "kept": 163
+    },
+    "1": {
+      "raw": 250,
+      "dup": 19,
+      "label_check": 108,
+      "kept": 123
+    }
+  },
+  "per_topic": {},
+  "n_kept": 286,
+  "dup_rate": 0.094,
+  "label_check_rate": 0.3686534216335541
+}

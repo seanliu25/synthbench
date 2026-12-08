@@ -1,0 +1,19 @@
+{
+  "run_id": "sst2__real__curve_k250__minilm__s0",
+  "task": "sst2",
+  "config_id": null,
+  "cond": "curve_k250",
+  "student": "minilm",
+  "seed": 0,
+  "n_train": 500,
+  "acc": 0.7717889908256881,
+  "macro_f1": 0.7717814874289645,
+  "per_class_acc": {
+    "0": 0.780373831775701,
+    "1": 0.7635135135135135
+  },
+  "seconds": 0.2,
+  "embedder": "MiniLM",
+  "train_hash": 1578985911,
+  "test_hash": "6e672b0503258fd3"
+}

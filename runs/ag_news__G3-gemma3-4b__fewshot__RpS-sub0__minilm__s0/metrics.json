@@ -1,0 +1,21 @@
+{
+  "run_id": "ag_news__G3-gemma3-4b__fewshot__RpS-sub0__minilm__s0",
+  "task": "ag_news",
+  "config_id": "ag_news__G3-gemma3-4b__fewshot",
+  "cond": "R+S#sub0",
+  "student": "minilm",
+  "seed": 0,
+  "n_train": 440,
+  "acc": 0.778,
+  "macro_f1": 0.7759763637094549,
+  "per_class_acc": {
+    "0": 0.804,
+    "1": 0.928,
+    "2": 0.796,
+    "3": 0.584
+  },
+  "seconds": 0.0,
+  "embedder": "MiniLM",
+  "train_hash": 1209916314,
+  "test_hash": "735964c3a957e009"
+}

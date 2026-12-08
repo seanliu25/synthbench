@@ -1,0 +1,19 @@
+{
+  "run_id": "sst2__G1-qwen2.5-3b__fewshot__RpS_filtered__minilm__s0",
+  "task": "sst2",
+  "config_id": "sst2__G1-qwen2.5-3b__fewshot",
+  "cond": "R+S_filtered",
+  "student": "minilm",
+  "seed": 0,
+  "n_train": 365,
+  "acc": 0.7465596330275229,
+  "macro_f1": 0.7465592997213246,
+  "per_class_acc": {
+    "0": 0.7616822429906542,
+    "1": 0.7319819819819819
+  },
+  "seconds": 0.0,
+  "embedder": "MiniLM",
+  "train_hash": 1525309254,
+  "test_hash": "6e672b0503258fd3"
+}

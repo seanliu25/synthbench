@@ -1,0 +1,19 @@
+{
+  "run_id": "sst2__real__R_draw2__minilm__s0",
+  "task": "sst2",
+  "config_id": null,
+  "cond": "R_draw2",
+  "student": "minilm",
+  "seed": 0,
+  "n_train": 50,
+  "acc": 0.7305045871559633,
+  "macro_f1": 0.730348197167419,
+  "per_class_acc": {
+    "0": 0.719626168224299,
+    "1": 0.740990990990991
+  },
+  "seconds": 0.1,
+  "embedder": "MiniLM",
+  "train_hash": 1103758553,
+  "test_hash": "6e672b0503258fd3"
+}

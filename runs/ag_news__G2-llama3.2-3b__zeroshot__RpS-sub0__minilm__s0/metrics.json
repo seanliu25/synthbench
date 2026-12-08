@@ -1,0 +1,21 @@
+{
+  "run_id": "ag_news__G2-llama3.2-3b__zeroshot__RpS-sub0__minilm__s0",
+  "task": "ag_news",
+  "config_id": "ag_news__G2-llama3.2-3b__zeroshot",
+  "cond": "R+S#sub0",
+  "student": "minilm",
+  "seed": 0,
+  "n_train": 440,
+  "acc": 0.779,
+  "macro_f1": 0.7711265239303182,
+  "per_class_acc": {
+    "0": 0.82,
+    "1": 0.968,
+    "2": 0.832,
+    "3": 0.496
+  },
+  "seconds": 0.0,
+  "embedder": "MiniLM",
+  "train_hash": 669964140,
+  "test_hash": "735964c3a957e009"
+}

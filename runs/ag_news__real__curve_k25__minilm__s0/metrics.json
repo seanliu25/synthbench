@@ -1,0 +1,21 @@
+{
+  "run_id": "ag_news__real__curve_k25__minilm__s0",
+  "task": "ag_news",
+  "config_id": null,
+  "cond": "curve_k25",
+  "student": "minilm",
+  "seed": 0,
+  "n_train": 100,
+  "acc": 0.823,
+  "macro_f1": 0.8224019073756909,
+  "per_class_acc": {
+    "0": 0.78,
+    "1": 0.968,
+    "2": 0.768,
+    "3": 0.776
+  },
+  "seconds": 0.1,
+  "embedder": "MiniLM",
+  "train_hash": 155098354,
+  "test_hash": "735964c3a957e009"
+}

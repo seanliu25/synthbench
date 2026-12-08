@@ -1,0 +1,23 @@
+{
+  "run_id": "ag_news__G1-qwen2.5-3b__fewshot__RpS_randomdrop__distilbert__s0",
+  "task": "ag_news",
+  "config_id": "ag_news__G1-qwen2.5-3b__fewshot",
+  "cond": "R+S_randomdrop",
+  "student": "distilbert",
+  "seed": 0,
+  "n_train": 419,
+  "acc": 0.787,
+  "macro_f1": 0.7811858634999648,
+  "per_class_acc": {
+    "0": 0.908,
+    "1": 0.928,
+    "2": 0.804,
+    "3": 0.508
+  },
+  "seconds": 85.6,
+  "embedder": "MiniLM",
+  "epochs": 11.46,
+  "device": "mps",
+  "train_hash": 1978965075,
+  "test_hash": "735964c3a957e009"
+}

@@ -1,0 +1,195 @@
+{
+  "config_id": "ag_news__G2-llama3.2-3b__topics",
+  "n_raw": 500,
+  "per_class": {
+    "0": {
+      "raw": 125,
+      "dup": 0,
+      "label_check": 67,
+      "kept": 58
+    },
+    "1": {
+      "raw": 125,
+      "dup": 0,
+      "label_check": 55,
+      "kept": 70
+    },
+    "2": {
+      "raw": 125,
+      "dup": 0,
+      "label_check": 59,
+      "kept": 66
+    },
+    "3": {
+      "raw": 125,
+      "dup": 2,
+      "label_check": 24,
+      "kept": 99
+    }
+  },
+  "per_topic": {
+    "Advances in artificial intelligence": {
+      "raw": 18,
+      "kept": 14
+    },
+    "Athlete's record-breaking performance sparks controversy": {
+      "raw": 10,
+      "kept": 6
+    },
+    "Basketball team makes historic comeback win": {
+      "raw": 6,
+      "kept": 6
+    },
+    "Biotech companies pursue cancer cures": {
+      "raw": 14,
+      "kept": 13
+    },
+    "Brain-computer interfaces developed": {
+      "raw": 10,
+      "kept": 8
+    },
+    "Brexit implications for UK economy": {
+      "raw": 20,
+      "kept": 15
+    },
+    "Climate Change in the Arctic": {
+      "raw": 10,
+      "kept": 6
+    },
+    "College football team hires new head coach": {
+      "raw": 13,
+      "kept": 13
+    },
+    "Cyber Attack on Major Bank System": {
+      "raw": 17,
+      "kept": 8
+    },
+    "Cybersecurity threats on the rise": {
+      "raw": 12,
+      "kept": 9
+    },
+    "Cybersecurity threats to financial data": {
+      "raw": 22,
+      "kept": 14
+    },
+    "Decline of brick-and-mortar stores": {
+      "raw": 20,
+      "kept": 6
+    },
+    "Economic downturn in emerging markets": {
+      "raw": 11,
+      "kept": 5
+    },
+    "Emerging threats from climate change": {
+      "raw": 17,
+      "kept": 10
+    },
+    "European Union Faces Economic Crisis": {
+      "raw": 25,
+      "kept": 10
+    },
+    "Gene editing technologies improved": {
+      "raw": 11,
+      "kept": 10
+    },
+    "Global Health Crisis Due to Pandemic": {
+      "raw": 10,
+      "kept": 5
+    },
+    "Global tech giants face antitrust probes": {
+      "raw": 6,
+      "kept": 2
+    },
+    "Growing demand for remote work tools": {
+      "raw": 7,
+      "kept": 6
+    },
+    "Impact of COVID-19 on global supply chains": {
+      "raw": 8,
+      "kept": 6
+    },
+    "Impact of trade tensions on industries": {
+      "raw": 11,
+      "kept": 3
+    },
+    "Injuries plague key player for rival team": {
+      "raw": 18,
+      "kept": 4
+    },
+    "Local athletes qualify for national championships": {
+      "raw": 16,
+      "kept": 6
+    },
+    "New Technology to Cure Rare Genetic Disease": {
+      "raw": 11,
+      "kept": 5
+    },
+    "New breakthroughs in renewable energy": {
+      "raw": 13,
+      "kept": 10
+    },
+    "New rule changes spark debate among coaches": {
+      "raw": 17,
+      "kept": 6
+    },
+    "Professional wrestler's career is cut short": {
+      "raw": 10,
+      "kept": 3
+    },
+    "Protests Erupt in Middle East Over Human Rights": {
+      "raw": 10,
+      "kept": 5
+    },
+    "Quantum computing advancements made": {
+      "raw": 12,
+      "kept": 12
+    },
+    "Record-Breaking Wildfires in Australia": {
+      "raw": 7,
+      "kept": 2
+    },
+    "Rise of Artificial Intelligence in Space Exploration": {
+      "raw": 15,
+      "kept": 5
+    },
+    "Rise of sustainable energy investments": {
+      "raw": 5,
+      "kept": 5
+    },
+    "Robotics revolutionizing manufacturing": {
+      "raw": 10,
+      "kept": 9
+    },
+    "Shift to digital payments in Africa": {
+      "raw": 15,
+      "kept": 4
+    },
+    "Soccer match ends in dramatic penalty shootout": {
+      "raw": 6,
+      "kept": 5
+    },
+    "Space exploration milestones achieved": {
+      "raw": 8,
+      "kept": 4
+    },
+    "Top-ranked tennis player faces injury concerns": {
+      "raw": 21,
+      "kept": 15
+    },
+    "Tough schedule tests young baseball team": {
+      "raw": 8,
+      "kept": 6
+    },
+    "US-China Trade War Intensifies": {
+      "raw": 6,
+      "kept": 6
+    },
+    "World Leaders Meet for Global Summit": {
+      "raw": 14,
+      "kept": 6
+    }
+  },
+  "n_kept": 293,
+  "dup_rate": 0.004,
+  "label_check_rate": 0.41164658634538154
+}

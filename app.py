@@ -51,7 +51,7 @@ with tab1:
                     st.dataframe(pd.read_csv(p), width="stretch")
 
     st.subheader("Synthetic sample viewer")
-    cards = sorted(SYN.glob("*.card.json"))
+    cards = sorted(c for c in SYN.glob("*.card.json") if "smoke" not in c.name)
     if cards:
         cid = st.selectbox("Synthetic dataset", [c.name[:-10] for c in cards])
         card = json.load(open(SYN / f"{cid}.card.json"))

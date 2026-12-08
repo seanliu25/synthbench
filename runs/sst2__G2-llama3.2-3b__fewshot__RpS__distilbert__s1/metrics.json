@@ -1,0 +1,21 @@
+{
+  "run_id": "sst2__G2-llama3.2-3b__fewshot__RpS__distilbert__s1",
+  "task": "sst2",
+  "config_id": "sst2__G2-llama3.2-3b__fewshot",
+  "cond": "R+S",
+  "student": "distilbert",
+  "seed": 1,
+  "n_train": 550,
+  "acc": 0.8130733944954128,
+  "macro_f1": 0.8130534799941602,
+  "per_class_acc": {
+    "0": 0.8387850467289719,
+    "1": 0.7882882882882883
+  },
+  "seconds": 51.0,
+  "embedder": "MiniLM",
+  "epochs": 8.73,
+  "device": "mps",
+  "train_hash": 236917983,
+  "test_hash": "6e672b0503258fd3"
+}

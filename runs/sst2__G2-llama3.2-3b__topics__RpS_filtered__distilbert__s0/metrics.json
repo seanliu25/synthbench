@@ -1,0 +1,21 @@
+{
+  "run_id": "sst2__G2-llama3.2-3b__topics__RpS_filtered__distilbert__s0",
+  "task": "sst2",
+  "config_id": "sst2__G2-llama3.2-3b__topics",
+  "cond": "R+S_filtered",
+  "student": "distilbert",
+  "seed": 0,
+  "n_train": 320,
+  "acc": 0.7844036697247706,
+  "macro_f1": 0.7824801634689382,
+  "per_class_acc": {
+    "0": 0.8948598130841121,
+    "1": 0.6779279279279279
+  },
+  "seconds": 50.2,
+  "embedder": "MiniLM",
+  "epochs": 15.0,
+  "device": "mps",
+  "train_hash": 308331605,
+  "test_hash": "6e672b0503258fd3"
+}

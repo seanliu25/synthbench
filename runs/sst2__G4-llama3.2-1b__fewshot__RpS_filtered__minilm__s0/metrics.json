@@ -1,0 +1,19 @@
+{
+  "run_id": "sst2__G4-llama3.2-1b__fewshot__RpS_filtered__minilm__s0",
+  "task": "sst2",
+  "config_id": "sst2__G4-llama3.2-1b__fewshot",
+  "cond": "R+S_filtered",
+  "student": "minilm",
+  "seed": 0,
+  "n_train": 353,
+  "acc": 0.7477064220183486,
+  "macro_f1": 0.7476944767395982,
+  "per_class_acc": {
+    "0": 0.7546728971962616,
+    "1": 0.740990990990991
+  },
+  "seconds": 0.0,
+  "embedder": "MiniLM",
+  "train_hash": 250536534,
+  "test_hash": "6e672b0503258fd3"
+}

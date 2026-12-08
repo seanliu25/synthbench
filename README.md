@@ -15,6 +15,28 @@ Tasks: AG News (news topics, 4 classes) and SST-2 (movie-review sentiment, 2 cla
 
 Full design, hypotheses and pre-registered decisions: [`docs/PLAN.md`](docs/PLAN.md). How the plan was reviewed and changed: [`docs/REVIEW_LOG.md`](docs/REVIEW_LOG.md).
 
+## For graders: four ways to check this project
+
+| Option | Needs | Time | Command |
+|---|---|---|---|
+| **A. Browse the results** | Python only (no Ollama, no models) | 2 min | `streamlit run app.py` |
+| **B. Run the pipeline offline** | Python only | about 2 min | `python run.py demo --mode mock` |
+| **C. Small real run** | Ollama + `llama3.2:3b` (about 2 GB) | 5-10 min | `python run.py demo --mode real` |
+| D. Full reproduction | Ollama + 5 models, about 10 GB | about 5 h | see *Running the experiments* |
+
+Setup for A to C:
+
+```bash
+python3.12 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+- **A** opens a results browser: the pre-registered comparisons, all figures and tables, and a viewer for every synthetic dataset with its data card and which items the filter kept. All results from the full run ship with the repo (`results/`, `runs/`, `cache/synth/`, `cache/raw/`), so nothing has to be rerun.
+- **B** runs generate → filter → train → score end to end with a fake LLM, hashed embeddings and a tiny random DistilBERT. Its numbers are meaningless by design; it shows the code runs.
+- **C** generates 60 real items per task with one local model and trains the MiniLM student (add `--distilbert` for the main student, a few minutes more). The first run downloads the AG News and SST-2 CSVs from GitHub and MiniLM from Hugging Face.
+
+Demo outputs go to `demo_mock/` and `demo_real/`; the main results are never overwritten. The full report, with methods, figures and every number, is in the submission as a PDF.
+
 ## Pipeline
 
 ```mermaid

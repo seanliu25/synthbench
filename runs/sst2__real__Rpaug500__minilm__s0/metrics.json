@@ -1,0 +1,19 @@
+{
+  "run_id": "sst2__real__Rpaug500__minilm__s0",
+  "task": "sst2",
+  "config_id": null,
+  "cond": "R+aug500",
+  "student": "minilm",
+  "seed": 0,
+  "n_train": 550,
+  "acc": 0.6995412844036697,
+  "macro_f1": 0.6994638168453067,
+  "per_class_acc": {
+    "0": 0.7289719626168224,
+    "1": 0.6711711711711712
+  },
+  "seconds": 0.3,
+  "embedder": "MiniLM",
+  "train_hash": 24212298,
+  "test_hash": "6e672b0503258fd3"
+}

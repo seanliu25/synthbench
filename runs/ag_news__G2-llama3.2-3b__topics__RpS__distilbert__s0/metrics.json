@@ -1,0 +1,23 @@
+{
+  "run_id": "ag_news__G2-llama3.2-3b__topics__RpS__distilbert__s0",
+  "task": "ag_news",
+  "config_id": "ag_news__G2-llama3.2-3b__topics",
+  "cond": "R+S",
+  "student": "distilbert",
+  "seed": 0,
+  "n_train": 540,
+  "acc": 0.8,
+  "macro_f1": 0.795193086791748,
+  "per_class_acc": {
+    "0": 0.868,
+    "1": 0.956,
+    "2": 0.824,
+    "3": 0.552
+  },
+  "seconds": 71.2,
+  "embedder": "MiniLM",
+  "epochs": 8.89,
+  "device": "mps",
+  "train_hash": 1341468283,
+  "test_hash": "735964c3a957e009"
+}

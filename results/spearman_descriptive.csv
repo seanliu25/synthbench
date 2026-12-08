@@ -1,0 +1,11 @@
+task,metric,spearman_rho,n_points,note
+ag_news,diversity,-0.14285714285714288,8,descriptive only
+ag_news,distinct2,0.2142857142857143,8,descriptive only
+ag_news,label_fidelity_proxy,0.07142857142857144,8,descriptive only
+ag_news,seed_copying,0.6904761904761906,8,descriptive only
+ag_news,label_check_removed,-0.8571428571428572,8,descriptive only
+sst2,diversity,0.2380952380952381,8,descriptive only
+sst2,distinct2,-0.1666666666666667,8,descriptive only
+sst2,label_fidelity_proxy,0.4285714285714286,8,descriptive only
+sst2,seed_copying,0.04761904761904763,8,descriptive only
+sst2,label_check_removed,-0.4523809523809524,8,descriptive only

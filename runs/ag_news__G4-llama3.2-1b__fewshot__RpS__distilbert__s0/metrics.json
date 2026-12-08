@@ -1,0 +1,23 @@
+{
+  "run_id": "ag_news__G4-llama3.2-1b__fewshot__RpS__distilbert__s0",
+  "task": "ag_news",
+  "config_id": "ag_news__G4-llama3.2-1b__fewshot",
+  "cond": "R+S",
+  "student": "distilbert",
+  "seed": 0,
+  "n_train": 540,
+  "acc": 0.834,
+  "macro_f1": 0.833863389012022,
+  "per_class_acc": {
+    "0": 0.876,
+    "1": 0.924,
+    "2": 0.86,
+    "3": 0.676
+  },
+  "seconds": 72.3,
+  "embedder": "MiniLM",
+  "epochs": 8.89,
+  "device": "mps",
+  "train_hash": 1677031426,
+  "test_hash": "735964c3a957e009"
+}

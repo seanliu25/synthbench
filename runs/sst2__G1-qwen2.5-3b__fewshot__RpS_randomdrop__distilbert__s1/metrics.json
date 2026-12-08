@@ -1,0 +1,21 @@
+{
+  "run_id": "sst2__G1-qwen2.5-3b__fewshot__RpS_randomdrop__distilbert__s1",
+  "task": "sst2",
+  "config_id": "sst2__G1-qwen2.5-3b__fewshot",
+  "cond": "R+S_randomdrop",
+  "student": "distilbert",
+  "seed": 1,
+  "n_train": 365,
+  "acc": 0.8268348623853211,
+  "macro_f1": 0.8265865045864914,
+  "per_class_acc": {
+    "0": 0.8808411214953271,
+    "1": 0.7747747747747747
+  },
+  "seconds": 54.7,
+  "embedder": "MiniLM",
+  "epochs": 13.15,
+  "device": "mps",
+  "train_hash": 790215082,
+  "test_hash": "6e672b0503258fd3"
+}

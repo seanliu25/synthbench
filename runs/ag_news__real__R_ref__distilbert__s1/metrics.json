@@ -1,0 +1,23 @@
+{
+  "run_id": "ag_news__real__R_ref__distilbert__s1",
+  "task": "ag_news",
+  "config_id": null,
+  "cond": "R_ref",
+  "student": "distilbert",
+  "seed": 1,
+  "n_train": 2000,
+  "acc": 0.907,
+  "macro_f1": 0.9067770207776311,
+  "per_class_acc": {
+    "0": 0.896,
+    "1": 0.988,
+    "2": 0.864,
+    "3": 0.88
+  },
+  "seconds": 99.0,
+  "embedder": "MiniLM",
+  "epochs": 2.4,
+  "device": "mps",
+  "train_hash": 47138385,
+  "test_hash": "735964c3a957e009"
+}

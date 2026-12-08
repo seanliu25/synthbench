@@ -1,0 +1,19 @@
+{
+  "run_id": "sst2__G2-llama3.2-3b__topics__RpS_filtered__minilm__s0",
+  "task": "sst2",
+  "config_id": "sst2__G2-llama3.2-3b__topics",
+  "cond": "R+S_filtered",
+  "student": "minilm",
+  "seed": 0,
+  "n_train": 320,
+  "acc": 0.7672018348623854,
+  "macro_f1": 0.7672015287032983,
+  "per_class_acc": {
+    "0": 0.780373831775701,
+    "1": 0.7545045045045045
+  },
+  "seconds": 0.0,
+  "embedder": "MiniLM",
+  "train_hash": 308331605,
+  "test_hash": "6e672b0503258fd3"
+}

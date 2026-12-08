@@ -1,0 +1,21 @@
+{
+  "run_id": "ag_news__G1-qwen2.5-3b__fewshot__RpS-sub4__minilm__s0",
+  "task": "ag_news",
+  "config_id": "ag_news__G1-qwen2.5-3b__fewshot",
+  "cond": "R+S#sub4",
+  "student": "minilm",
+  "seed": 0,
+  "n_train": 440,
+  "acc": 0.786,
+  "macro_f1": 0.7810211633468872,
+  "per_class_acc": {
+    "0": 0.812,
+    "1": 0.948,
+    "2": 0.86,
+    "3": 0.524
+  },
+  "seconds": 0.0,
+  "embedder": "MiniLM",
+  "train_hash": 544508837,
+  "test_hash": "735964c3a957e009"
+}

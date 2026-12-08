@@ -1,0 +1,19 @@
+{
+  "run_id": "sst2__G2-llama3.2-3b__fewshot__RpS__minilm__s0",
+  "task": "sst2",
+  "config_id": "sst2__G2-llama3.2-3b__fewshot",
+  "cond": "R+S",
+  "student": "minilm",
+  "seed": 0,
+  "n_train": 550,
+  "acc": 0.7786697247706422,
+  "macro_f1": 0.7786344988510554,
+  "per_class_acc": {
+    "0": 0.8060747663551402,
+    "1": 0.7522522522522522
+  },
+  "seconds": 0.0,
+  "embedder": "MiniLM",
+  "train_hash": 236917983,
+  "test_hash": "6e672b0503258fd3"
+}

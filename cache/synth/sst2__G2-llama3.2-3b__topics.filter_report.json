@@ -1,0 +1,103 @@
+{
+  "config_id": "sst2__G2-llama3.2-3b__topics",
+  "n_raw": 500,
+  "per_class": {
+    "0": {
+      "raw": 250,
+      "dup": 0,
+      "label_check": 107,
+      "kept": 143
+    },
+    "1": {
+      "raw": 250,
+      "dup": 3,
+      "label_check": 120,
+      "kept": 127
+    }
+  },
+  "per_topic": {
+    "Inconsistent tone in the narrative": {
+      "raw": 25,
+      "kept": 11
+    },
+    "Lack of emotional resonance in the story": {
+      "raw": 25,
+      "kept": 16
+    },
+    "Poorly developed supporting characters": {
+      "raw": 25,
+      "kept": 14
+    },
+    "The chemistry between the leads is undeniable": {
+      "raw": 26,
+      "kept": 11
+    },
+    "The cinematography is breathtakingly beautiful": {
+      "raw": 25,
+      "kept": 17
+    },
+    "The film's emotional resonance is deeply satisfying": {
+      "raw": 25,
+      "kept": 15
+    },
+    "The film's lack of originality": {
+      "raw": 25,
+      "kept": 17
+    },
+    "The film's pacing is expertly balanced": {
+      "raw": 25,
+      "kept": 12
+    },
+    "The film's themes of redemption are thought-provoking": {
+      "raw": 25,
+      "kept": 14
+    },
+    "The inability to connect with the protagonist": {
+      "raw": 25,
+      "kept": 12
+    },
+    "The misuse of satire in the story": {
+      "raw": 25,
+      "kept": 14
+    },
+    "The overuse of CGI in modern films": {
+      "raw": 25,
+      "kept": 10
+    },
+    "The performances are authentic and nuanced": {
+      "raw": 25,
+      "kept": 10
+    },
+    "The poor pacing of the plot": {
+      "raw": 25,
+      "kept": 13
+    },
+    "The score perfectly complements the on-screen action": {
+      "raw": 25,
+      "kept": 15
+    },
+    "The script is witty and engaging": {
+      "raw": 25,
+      "kept": 9
+    },
+    "The special effects are seamlessly integrated": {
+      "raw": 25,
+      "kept": 11
+    },
+    "The supporting cast adds depth to the story": {
+      "raw": 24,
+      "kept": 13
+    },
+    "The underwhelming ending of the movie": {
+      "raw": 25,
+      "kept": 19
+    },
+    "Unrealistic character motivations": {
+      "raw": 25,
+      "kept": 17
+    }
+  },
+  "n_kept": 270,
+  "dup_rate": 0.006,
+  "label_check_rate": 0.4567404426559356
+}

@@ -1,0 +1,19 @@
+{
+  "run_id": "sst2__G3-gemma3-4b__fewshot__RpS-sub3__minilm__s0",
+  "task": "sst2",
+  "config_id": "sst2__G3-gemma3-4b__fewshot",
+  "cond": "R+S#sub3",
+  "student": "minilm",
+  "seed": 0,
+  "n_train": 450,
+  "acc": 0.7591743119266054,
+  "macro_f1": 0.7584423807513718,
+  "per_class_acc": {
+    "0": 0.8294392523364486,
+    "1": 0.6914414414414415
+  },
+  "seconds": 0.0,
+  "embedder": "MiniLM",
+  "train_hash": 1016738402,
+  "test_hash": "6e672b0503258fd3"
+}

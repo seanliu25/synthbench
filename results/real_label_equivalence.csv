@@ -1,0 +1,17 @@
+task,config_id,acc_R+S,equivalent_real_labels
+ag_news,ag_news__G4-llama3.2-1b__fewshot,0.806,~53
+ag_news,ag_news__G2-llama3.2-3b__fewshot_rag,0.764,<= 40.0
+ag_news,ag_news__G3-gemma3-4b__fewshot,0.78,~40
+ag_news,ag_news__G2-llama3.2-3b__zeroshot,0.772,~40
+ag_news,ag_news__G2-llama3.2-3b__topics,0.736,<= 40.0
+ag_news,ag_news__G1-qwen2.5-3b__fewshot,0.776,~40
+ag_news,ag_news__G2-llama3.2-3b__fewshot,0.745,<= 40.0
+ag_news,ag_news__G5-qwen2.5-7b__fewshot,0.791,~40
+sst2,sst2__G3-gemma3-4b__fewshot,0.7614678899082569,~412
+sst2,sst2__G2-llama3.2-3b__topics,0.7649082568807339,~441
+sst2,sst2__G4-llama3.2-1b__fewshot,0.7545871559633027,~354
+sst2,sst2__G5-qwen2.5-7b__fewshot,0.7798165137614679,~762
+sst2,sst2__G2-llama3.2-3b__fewshot_rag,0.7763761467889908,~649
+sst2,sst2__G1-qwen2.5-3b__fewshot,0.7740825688073395,~575
+sst2,sst2__G2-llama3.2-3b__fewshot,0.7786697247706422,~725
+sst2,sst2__G2-llama3.2-3b__zeroshot,0.75,~316

@@ -1,0 +1,22 @@
+{
+  "config_id": "sst2__G1-qwen2.5-3b__fewshot",
+  "n_raw": 500,
+  "per_class": {
+    "0": {
+      "raw": 250,
+      "dup": 0,
+      "label_check": 76,
+      "kept": 174
+    },
+    "1": {
+      "raw": 250,
+      "dup": 0,
+      "label_check": 109,
+      "kept": 141
+    }
+  },
+  "per_topic": {},
+  "n_kept": 315,
+  "dup_rate": 0.0,
+  "label_check_rate": 0.37
+}

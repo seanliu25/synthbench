@@ -1,0 +1,21 @@
+{
+  "run_id": "sst2__real__R__distilbert__s1",
+  "task": "sst2",
+  "config_id": null,
+  "cond": "R",
+  "student": "distilbert",
+  "seed": 1,
+  "n_train": 50,
+  "acc": 0.7694954128440367,
+  "macro_f1": 0.769305793021208,
+  "per_class_acc": {
+    "0": 0.8130841121495327,
+    "1": 0.7274774774774775
+  },
+  "seconds": 65.3,
+  "embedder": "MiniLM",
+  "epochs": 96.0,
+  "device": "mps",
+  "train_hash": 1177560447,
+  "test_hash": "6e672b0503258fd3"
+}

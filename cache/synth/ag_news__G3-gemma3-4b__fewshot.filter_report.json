@@ -1,0 +1,34 @@
+{
+  "config_id": "ag_news__G3-gemma3-4b__fewshot",
+  "n_raw": 500,
+  "per_class": {
+    "0": {
+      "raw": 125,
+      "dup": 7,
+      "label_check": 51,
+      "kept": 67
+    },
+    "1": {
+      "raw": 125,
+      "dup": 5,
+      "label_check": 25,
+      "kept": 95
+    },
+    "2": {
+      "raw": 125,
+      "dup": 1,
+      "label_check": 48,
+      "kept": 76
+    },
+    "3": {
+      "raw": 125,
+      "dup": 18,
+      "label_check": 22,
+      "kept": 85
+    }
+  },
+  "per_topic": {},
+  "n_kept": 323,
+  "dup_rate": 0.062,
+  "label_check_rate": 0.31130063965884863
+}

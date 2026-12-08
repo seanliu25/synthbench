@@ -7,14 +7,19 @@ venv/
 *.egg-info/
 
 # Downloaded data and models (re-created by `python run.py setup`)
-data/
+data/raw/
+data/*/train_pool.csv
 models/
 
-# Generated artifacts (re-created by the pipeline; large)
-cache/
-runs/
+# Large or per-machine artifacts
+cache/*.pkl
 logs/
-results/
+demo_mock/
+demo_real/
+
+# Kept in the repo on purpose so the study can be inspected without rerunning it:
+# data/<task>/ frozen splits, cache/synth (synthetic data + data cards), cache/raw (every LLM response),
+# runs/ (metrics + predictions of every training run), results/ (tables, figures, primary.md)
 
 # OS / editor
 .DS_Store

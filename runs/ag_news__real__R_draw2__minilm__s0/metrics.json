@@ -1,0 +1,21 @@
+{
+  "run_id": "ag_news__real__R_draw2__minilm__s0",
+  "task": "ag_news",
+  "config_id": null,
+  "cond": "R_draw2",
+  "student": "minilm",
+  "seed": 0,
+  "n_train": 40,
+  "acc": 0.76,
+  "macro_f1": 0.753654049804517,
+  "per_class_acc": {
+    "0": 0.832,
+    "1": 0.964,
+    "2": 0.676,
+    "3": 0.568
+  },
+  "seconds": 0.2,
+  "embedder": "MiniLM",
+  "train_hash": 1924023415,
+  "test_hash": "735964c3a957e009"
+}
