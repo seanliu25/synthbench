@@ -171,6 +171,8 @@ def intrinsic(cfg, df, embedder):
         from .students import minilm_lr
         for p in sorted(synth_dir(cfg).glob(f"{task}__*.card.json")):
             cid = p.name[: -len(".card.json")]
+            if "smoke" in cid:
+                continue
             S = load_synth(cfg, cid)
             if S is None or S.empty:
                 continue
