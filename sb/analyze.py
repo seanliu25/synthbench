@@ -94,12 +94,92 @@ def primary(cfg, df, preds):
         cmp(f"  {task}: R+S - R", P("R+S", g["G2"]), base)
         lines.append("**P6 (H6) student vs the generator itself (G2):**")
         a = P("R+S", g["G2"])
-        for mode in ("zeroshot", "fewshot"):
+        for mode in ("zeroshot", "fewshot", "fewshot8k"):
             llm_runs = df[(df.task == task) & (df.cond == f"llm_{mode}") & (df.slot == "G2")]
             b = [preds[r] for r in llm_runs.run_id] if len(llm_runs) else []
             cmp(f"  student R+S - LLM {mode}", a, b)
         lines.append("")
     return "\n".join(lines)
+
+
+ERA_OLD = r"\b(iraq|bush|kerry|ipod|2004|napster|athens|olympics|yukos|arafat|linux|intel)\b"
+ERA_NEW = (r"\b(ai|artificial intelligence|ukraine|covid|tesla|nvidia|chatgpt|quantum|cryptocurrency|bitcoin"
+           r"|20[12]\d|climate change|electric vehicle)\b")
+
+
+def _era_rate(texts, pat):
+    import re
+    texts = list(texts)
+    return 100.0 * sum(bool(re.search(pat, t.lower())) for t in texts) / max(1, len(texts))
+
+
+def exploratory(cfg, df, preds):
+    """Post-hoc analyses added AFTER seeing results (amendment 2). Not used for the main conclusions."""
+    L = ["# Exploratory analyses (post hoc; not pre-registered)", "",
+         "These were added after the main results were seen, to probe why synthetic data did not help on AG News. "
+         "Treat them as explanations to be tested, not as confirmed findings.", ""]
+    names = TASKS["ag_news"]["labels"]
+    if "ag_news" in cfg["tasks"]:
+        task = "ag_news"
+        y = load_split(cfg, task, "test")["label"].values
+        test = load_split(cfg, task, "test")
+        L += ["## E1. Era-matched generation (AG News)", "",
+              "Same few-shot prompt plus one sentence asking for news from around the period of the real data. "
+              f"Real test set: {_era_rate(test.text, ERA_OLD):.1f}% items with 2004-era terms, "
+              f"{_era_rate(test.text, ERA_NEW):.1f}% with 2020s terms.", ""]
+        for slot in cfg.get("era_slots", []):
+            base = config_id(cfg, task, slot, cfg["q1_method"])
+            era = config_id(cfg, task, slot, "fewshot_era")
+            for student in ("distilbert", "minilm"):
+                a, sel_a = _p(df, preds, task, "R+S", era, student)
+                b, sel_b = _p(df, preds, task, "R+S", base, student)
+                r, _ = _p(df, preds, task, "R", None, student)
+                if not (a and b):
+                    continue
+                d = paired_diff(a, b, y)
+                ds = paired_diff(a, r, y) if r else None
+                sci = lambda ps: np.mean([(p[y == 3] == 3).mean() for p in ps])
+                L.append(f"- {slot} ({cfg['generators'][slot]}), {student}: era-matched - normal few-shot: {fmt_diff(d)}")
+                if ds:
+                    L.append(f"  - era-matched - R only: {fmt_diff(ds)}")
+                L.append(f"  - Sci/Tech recall: R only {sci(r):.3f}, normal {sci(b):.3f}, era-matched {sci(a):.3f}" if r else "")
+            for cid in (base, era):
+                S = load_synth(cfg, cid)
+                if S is not None and len(S):
+                    L.append(f"  - {cid.split('__', 1)[1]}: {_era_rate(S.text, ERA_OLD):.1f}% 2004-era terms, "
+                             f"{_era_rate(S.text, ERA_NEW):.1f}% 2020s terms, mean {S.text.str.split().str.len().mean():.1f} words")
+        L.append("")
+    L += ["## E2. LLM few-shot baseline with a larger context window", "",
+          "The first few-shot run used Ollama's default context; the AG News prompt (40 examples, ~1,700 words) may "
+          "have been truncated. `fewshot8k` repeats it with num_ctx=8192.", ""]
+    for task in cfg["tasks"]:
+        for mode in ("zeroshot", "fewshot", "fewshot8k"):
+            r = df[(df.task == task) & (df.cond == f"llm_{mode}") & (df.slot == "G2")]
+            if len(r):
+                p = preds[r.run_id.iloc[0]]
+                dist = np.bincount(p[p >= 0], minlength=n_classes(task)) / max(1, (p >= 0).sum())
+                L.append(f"- {task} {mode}: acc {r.acc.iloc[0]:.3f}; predicted-label distribution {np.round(dist, 2).tolist()}")
+    L.append("")
+    L += ["## E3. Generation variance (second independent generation, G2 few-shot)", ""]
+    for task in cfg["tasks"]:
+        y = load_split(cfg, task, "test")["label"].values
+        g1 = config_id(cfg, task, "G2", cfg["q1_method"])
+        g2 = config_id(cfg, task, "G2", cfg["q1_method"], "_gen2")
+        for student in ("distilbert", "minilm"):
+            a, _ = _p(df, preds, task, "R+S", g2, student)
+            b, _ = _p(df, preds, task, "R+S", g1, student)
+            if a and b:
+                L.append(f"- {task} {student}: generation 2 - generation 1: {fmt_diff(paired_diff(a, b, y))}")
+    L.append("")
+    L += ["## E4. Per-class accuracy, DistilBERT seed 0 (AG News)", "",
+          "| config | cond | " + " | ".join(names) + " |", "|---|---|" + "---|" * len(names)]
+    sel = df[(df.task == "ag_news") & (df.student == "distilbert") & (df.seed == 0) &
+             df.cond.isin(["R", "R_ref", "R+S"])].sort_values(["cond", "config_id"], na_position="first")
+    for _, r in sel.iterrows():
+        pc = r.per_class_acc if isinstance(r.per_class_acc, dict) else {}
+        cfg_name = "real" if pd.isna(r.config_id) else r.config_id.split("__", 1)[1]
+        L.append(f"| {cfg_name} | {r.cond} | " + " | ".join(f"{pc.get(str(i), pc.get(i, float('nan'))):.3f}" for i in range(4)) + " |")
+    return "\n".join(L)
 
 
 def pgr_table(cfg, df, preds):
@@ -307,6 +387,10 @@ def run(cfg, embedder, log=print):
             q6[["chain", "round", "diversity", "distinct2", "seed_copying", "label_fidelity_proxy",
                 "acc_R+S_minilm"]].sort_values(["chain", "round"]).to_csv(out / "q6_drift.csv", index=False)
     (out / "primary.md").write_text(primary(cfg, df, preds))
+    try:
+        (out / "exploratory.md").write_text(exploratory(cfg, df, preds))
+    except Exception as e:  # noqa: BLE001  exploratory output must never block the main results
+        log(f"exploratory analysis failed: {e!r}")
     figures(cfg, df, sm, eq, intr, pg, out)
     seeds_at_chance = df[(df.student == "distilbert") & (df.acc <= 1.0 / df.task.map(n_classes) + 0.02)]
     if len(seeds_at_chance):

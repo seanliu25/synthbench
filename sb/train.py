@@ -106,6 +106,14 @@ def grid(cfg, tier, tasks=None):
             for cond, cid in confs:
                 for s in cfg["train_seeds"]:
                     jobs.append((task, cond, cid, "distilbert", s))
+        elif tier == "era":  # exploratory E1
+            if task in cfg.get("era", {}):
+                for slot in cfg.get("era_slots", []):
+                    for kind in ("fewshot_era", cfg["q1_method"]):
+                        cid = config_id(cfg, task, slot, kind)
+                        for cond in ("R+S", "R+S_filtered"):
+                            for s in cfg["train_seeds"]:
+                                jobs.append((task, cond, cid, "distilbert", s))
         else:
             raise ValueError(tier)
     return jobs
@@ -138,7 +146,7 @@ def llm_baseline(cfg, task, slot, mode, log=print):
     llm = get_llm(model, cfg)
     test = load_split(cfg, task, "test")
     shots = None
-    if mode == "fewshot":
+    if mode in ("fewshot", "fewshot8k"):
         R = load_split(cfg, task, "R")
         k = int(R["label"].value_counts().min())
         per = k if k <= 10 else 5
@@ -162,7 +170,7 @@ def llm_baseline(cfg, task, slot, mode, log=print):
             if i in answers:
                 continue
             ans = llm.chat("", classify_prompt(task, row["text"], shots), seed=stable_int("q5", task, i),
-                           temperature=0.0, num_predict=20)
+                           temperature=0.0, num_predict=20, num_ctx=8192 if mode == "fewshot8k" else None)
             p = parse_label(task, ans)
             r = {"i": int(i), "pred": -1 if p is None else p, "answer": ans[:60]}
             f.write(json.dumps(r) + "\n")

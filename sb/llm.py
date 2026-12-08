@@ -26,9 +26,11 @@ class OllamaLLM:
             self._digest = self._digest or "unknown"
         return self._digest
 
-    def chat(self, system, user, seed, temperature, num_predict, top_p=0.95):
+    def chat(self, system, user, seed, temperature, num_predict, top_p=0.95, num_ctx=None):
         kwargs = dict(model=self.model, temperature=temperature, top_p=top_p,
                       num_predict=num_predict, seed=int(seed))
+        if num_ctx:
+            kwargs["num_ctx"] = int(num_ctx)
         if self.think_off:
             kwargs["reasoning"] = False
         llm = self._ChatOllama(**kwargs)
@@ -68,7 +70,7 @@ class MockLLM:
                  else ["negative", "positive"])
         return names.index(name) if name in names else 0
 
-    def chat(self, system, user, seed, temperature, num_predict, top_p=0.95):
+    def chat(self, system, user, seed, temperature, num_predict, top_p=0.95, num_ctx=None):
         rng = random.Random(seed)
         if "Classify the text" in user:
             return self._classify(user, rng)

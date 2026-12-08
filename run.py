@@ -149,6 +149,8 @@ def plan_list(cfg, plan):
         lst += [("ag_news", "G2", m, "") for m in others] + [("sst2", "G2", m, "") for m in others]
     if plan == "could":
         lst += [(t, "G2", q1, "_gen2") for t in cfg["tasks"]]
+    if plan == "era":  # exploratory E1 (amendment 2)
+        lst += [(t, s, "fewshot_era", "") for t in cfg.get("era", {}) for s in cfg.get("era_slots", [])]
     return [x for x in lst if x[0] in cfg["tasks"]]
 
 
@@ -306,15 +308,15 @@ def main():
     s = sub.add_parser("pilot"); s.add_argument("--force", action="store_true")
     s = sub.add_parser("smoke"); s.add_argument("--slot"); s.add_argument("--task"); s.add_argument("--n", type=int, default=50)
     s = sub.add_parser("generate")
-    s.add_argument("--plan", choices=["mvr", "must", "should", "could"])
+    s.add_argument("--plan", choices=["mvr", "must", "should", "could", "era"])
     s.add_argument("--task"); s.add_argument("--slot"); s.add_argument("--method"); s.add_argument("--tag", default="")
     sub.add_parser("q6")
     s = sub.add_parser("filter"); s.add_argument("--cid"); s.add_argument("--force", action="store_true")
     s.add_argument("--llm-check", action="store_true")
-    s = sub.add_parser("train"); s.add_argument("--tier", required=True, help="mvr | minilm | distilbert (comma-separated ok)")
+    s = sub.add_parser("train"); s.add_argument("--tier", required=True, help="mvr | minilm | distilbert | era (comma-separated ok)")
     s.add_argument("--task"); s.add_argument("--seeds", type=int, nargs="*")
     s = sub.add_parser("llm-baseline"); s.add_argument("--slot", default="G2"); s.add_argument("--task")
-    s.add_argument("--mode", default="both", choices=["zeroshot", "fewshot", "both"])
+    s.add_argument("--mode", default="both", choices=["zeroshot", "fewshot", "fewshot8k", "both"])
     sub.add_parser("analyze")
     sub.add_parser("status")
     sub.add_parser("mvr")

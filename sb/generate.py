@@ -177,13 +177,16 @@ def generate(cfg, task, slot, method, seed_pool: pd.DataFrame, embedder=None, ta
             j = calls_done[y]
             while have[y] < quotas[y] and j < max_calls:
                 examples, topic = None, None
-                if method == "fewshot":
+                era = None
+                if method in ("fewshot", "fewshot_era"):
                     examples = _round_robin(pool, j, cfg["n_fewshot"])
+                    if method == "fewshot_era":
+                        era = cfg["era"][task]
                 elif method == "fewshot_rag":
                     examples = _rag_neighbours(pool, pool_vecs, j, cfg["n_fewshot"])
                 elif method == "topics":
                     topic = topics[j % len(topics)]
-                system, user, pid = gen_prompt(task, y, per_call, topic=topic, examples=examples)
+                system, user, pid = gen_prompt(task, y, per_call, topic=topic, examples=examples, era=era)
                 seed = stable_int(cid, seed_salt, y, j)
                 st = graph.invoke({"system": system, "user": user, "prompt_id": pid, "seed": seed,
                                    "attempt": 0, "raw": "", "items": [], "stats": {}, "latency": 0.0})

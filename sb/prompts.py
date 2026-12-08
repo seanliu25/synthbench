@@ -24,19 +24,21 @@ Answer with the category name only.
 Category:"""
 
 
-def gen_prompt(task, label, n, topic=None, examples=None):
+def gen_prompt(task, label, n, topic=None, examples=None, era=None):
     t = TASKS[task]
     name = t["prompt_names"][label]
     if task == "sst2":
         name = f"{name} movie review"
     topic_line = f"\nEach item should be about: {topic}." if topic else ""
+    if era:  # exploratory E1: only this sentence differs from the few-shot prompt
+        topic_line += f"\nWrite them as news from around {era}, matching the time period of the examples."
     ex_block = ""
     if examples:
         ex_block = ("\nReal examples from this category, for style only (do not copy them):\n"
                     + "\n".join(f"- {e}" for e in examples))
     user = GEN_TEMPLATE.format(task_desc=t["task_desc"], n=n, item_desc=t["item_desc"],
                                label_name=name, topic_line=topic_line, examples_block=ex_block)
-    pid = f"gen_{PROMPT_VERSION}_{'topic' if topic else 'notopic'}_{'ex' if examples else 'noex'}"
+    pid = f"gen_{PROMPT_VERSION}_{'topic' if topic else 'notopic'}_{'ex' if examples else 'noex'}{'_era' if era else ''}"
     return GEN_SYSTEM, user, pid
 
 

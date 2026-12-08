@@ -28,6 +28,8 @@ generators:
   G3: gemma3:4b
   G4: llama3.2:1b
   G5: qwen2.5:7b
+era: {ag_news: '2004'}       # exploratory E1: match the era of the real data
+era_slots: [G2, G5]
 checker_llm: qwen2.5:3b
 thinking_models:
 - qwen3
