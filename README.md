@@ -1,6 +1,7 @@
 # SynthBench
 
 **Presentation Video Link: https://drive.google.com/file/d/1wLZz71jq934m6Fz1Vc3zS9lXs3Ax3ZIu/view?usp=sharing**
+
 **When does LLM-generated training data help a small classifier?**
 
 SynthBench is a small benchmark that keeps the student model and a real, labeled test set fixed and changes only the training data. Each training set is scored by how well the fixed student does on the test set. The questions it answers:
